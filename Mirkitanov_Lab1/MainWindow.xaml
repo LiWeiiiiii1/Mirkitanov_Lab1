@@ -1,0 +1,40 @@
+﻿<Window x:Class="Mirkitanov_Lab1.MainWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Mirkitanov_Lab1"
+        Title="Система оценок" Height="450" Width="700"
+        WindowStartupLocation="CenterScreen"
+        Activated="Window_Activated">
+    <!-- Добавляем обработчик активации -->
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="txtUserInfo"
+                   FontSize="16"
+                   FontWeight="Bold"/>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,10">
+            <Button x:Name="btnAddGrade"
+                    Content="Добавить оценку"
+                    Width="150"
+                    Margin="5"
+                    Click="BtnAddGrade_Click"/>
+
+            <Button x:Name="btnLogout"
+                    Content="Выйти"
+                    Width="100"
+                    Margin="5"
+                    Click="BtnLogout_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dataGridGrades"
+                  Grid.Row="2"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True" SelectionChanged="dataGridGrades_SelectionChanged"/>
+    </Grid>
+</Window>

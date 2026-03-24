@@ -1,0 +1,41 @@
+﻿<Window x:Class="Mirkitanov_Lab1.Windows.AddGradeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mirkitanov_Lab1.Windows"
+        mc:Ignorable="d"
+        Title="Добавить оценку" Height="350" Width="350"
+        WindowStartupLocation="CenterScreen">
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Студент"/>
+        <ComboBox x:Name="cmbStudent"
+                  DisplayMemberPath="FullName"
+                  SelectedValuePath="Id"
+                  Margin="0,5"/>
+
+        <TextBlock Text="Дисциплина" Margin="0,10,0,0"/>
+        <ComboBox x:Name="cmbDiscipline"
+                  DisplayMemberPath="Name"
+                  SelectedValuePath="Id"
+                  Margin="0,5"/>
+
+        <TextBlock Text="Тип оценки" Margin="0,10,0,0"/>
+        <ComboBox x:Name="cmbGradeType" Margin="0,5">
+            <ComboBoxItem Content="Экзамен"/>
+            <ComboBoxItem Content="Зачёт"/>
+            <ComboBoxItem Content="Контрольная"/>
+        </ComboBox>
+
+        <TextBlock Text="Оценка" Margin="0,10,0,0"/>
+        <TextBox x:Name="txtValue" Margin="0,5"/>
+
+        <TextBlock Text="Дата занятия" Margin="0,10,0,0"/>
+        <DatePicker x:Name="dpLessonDate" Margin="0,5"/>
+
+        <Button Content="Сохранить"
+                Margin="0,15,0,0"
+                Click="BtnSave_Click"/>
+    </StackPanel>
+</Window>
